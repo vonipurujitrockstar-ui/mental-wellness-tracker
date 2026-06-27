@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mental Wellness Tracker for exam students preparing for NEET, JEE, UPSC, CAT, GATE, and CUET. Track your mood, study hours, and mental health." />
+  <meta name="theme-color" content="#6366f1" />
+  <title>MindPrep – Mental Wellness Tracker for Exam Students</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Skip Navigation -->
+  <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+  <!-- Loading Spinner -->
+  <div id="loading-spinner" class="spinner-overlay" role="status" aria-live="polite" aria-label="Loading" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <span class="sr-only">Loading, please wait…</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand" aria-label="MindPrep Mental Wellness Tracker">
+        <span class="brand-icon" aria-hidden="true">🧠</span>
+        <span class="brand-name">MindPrep</span>
+        <span class="brand-tagline">Wellness for Exam Warriors</span>
+      </div>
+      <nav class="header-actions" aria-label="Site controls">
+        <div class="streak-badge" role="status" aria-live="polite" aria-label="Current streak">
+          <span class="streak-icon" aria-hidden="true">🔥</span>
+          <span class="streak-label">Streak</span>
+          <span id="streak-count" class="streak-count" aria-label="0 days streak">0</span>
+          <span class="streak-unit">days</span>
+        </div>
+        <button
+          id="dark-mode-toggle"
+          class="btn-icon"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          <span class="icon-light" aria-hidden="true">☀️</span>
+          <span class="icon-dark" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" role="main" tabindex="-1">
+
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-title">How are you holding up today?</h1>
+      <p class="hero-subtitle">Check in daily to track your wellbeing through your exam journey.</p>
+    </section>
+
+    <!-- Wellness Form -->
+    <section class="card form-card" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="section-title">Daily Wellness Check-In</h2>
+
+      <form id="wellness-form" novalidate aria-describedby="form-instructions">
+        <p id="form-instructions" class="form-instructions">
+          All fields are optional except mood. Fields marked with <span aria-hidden="true">*</span><span class="sr-only">asterisk</span> are required.
+        </p>
+
+        <!-- Exam Type Selector -->
+        <div class="form-group">
+          <label for="exam-type" class="form-label">
+            Exam Preparing For
+          </label>
+          <div class="select-wrapper">
+            <select
+              id="exam-type"
+              name="examType"
+              class="form-select"
+              aria-label="Select your exam type"
+              aria-describedby="exam-type-hint"
+            >
+              <option value="" disabled selected>— Choose your exam —</option>
+              <optgroup label="Engineering">
+                <option value="jee-main">JEE Main</option>
+                <option value="jee-advanced">JEE Advanced</option>
+                <option value="gate">GATE</option>
+              </optgroup>
+              <optgroup label="Medical">
+                <option value="neet-ug">NEET UG</option>
+                <option value="neet-pg">NEET PG</option>
+              </optgroup>
+              <optgroup label="Civil Services">
+                <option value="upsc-cse">UPSC CSE</option>
+                <option value="upsc-capf">UPSC CAPF</option>
+              </optgroup>
+              <optgroup label="Management">
+                <option value="cat">CAT</option>
+                <option value="xat">XAT</option>
+              </optgroup>
+              <optgroup label="Undergraduate">
+                <option value="cuet-ug">CUET UG</option>
+                <option value="cuet-pg">CUET PG</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option value="other">Other</option>
+              </optgroup>
+            </select>
+          </div>
+          <span id="exam-type-hint" class="form-hint">Personalises your wellness tips</span>
+        </div>
+
+        <!-- Mood Selector -->
+        <fieldset class="form-group mood-group" aria-required="true">
+          <legend class="form-label">
+            How are you feeling right now? <span aria-hidden="true">*</span>
+          </legend>
+          <p id="mood-hint" class="form-hint">Select the mood that best describes how you feel</p>
+          <div class="mood-grid" role="group" aria-describedby="mood-hint">
+
+            <label class="mood-btn" aria-label="Happy – feeling positive and motivated">
+              <input
+                type="radio"
+                name="mood"
+                value="happy"
+                aria-label="Happy"
+                class="mood-radio"
+              />
+              <span class="mood-emoji" aria-hidden="true">😊</span>
+              <span class="mood-text">Happy</span>
+            </label>
+
+            <label class="mood-btn" aria-label="Calm – feeling peaceful and focused">
+              <input
+                type="radio"
+                name="mood"
+                value="calm"
+                aria-label="Calm"
+                class="mood-radio"
+              />
+              <span class="mood-emoji" aria-hidden="true">😌</span>
+              <span class="mood-text">Calm</span>
+            </label>
+
+            <label class="mood-btn" aria-label="Anxious – feeling worried or nervous">
+              <input
+                type="radio"
+                name="mood"
+                value="anxious"
+                aria-label="Anxious"
+                class="mood-radio"
+              />
+              <span class="mood-emoji" aria-hidden="true">😰</span>
+              <span class="mood-text">Anxious</span>
+            </label>
+
+            <label class="mood-btn" aria-label="Stressed – feeling overwhelmed by pressure">
+              <input
+                type="radio"
+                name="mood"
+                value="stressed"
+                aria-label="Stressed"
+                class="mood-radio"
+              />
+              <span class="mood-emoji" aria-hidden="true">😤</span>
+              <span class="mood-text">Stressed</span>
+            </label>
+
+            <label class="mood-btn" aria-label="Burnt Out – feeling exhausted and depleted">
+              <input
+                type="radio"
+                name="mood"
+                value="burnt-out"
+                aria-label="Burnt Out"
+                class="mood-radio"
+              />
+              <span class="mood-emoji" aria-hidden="true">😞</span>
+              <span class="mood-text">Burnt Out</span>
+            </label>
+
+          </div>
+          <div id="mood-error" class="form-error" role="alert" aria-live="assertive" hidden>
+            Please select a mood to continue.
+          </div>
+        </fieldset>
+
+        <!-- Study Hours Slider -->
+        <div class="form-group">
+          <label for="study-hours" class="form-label">
+            Study Hours Today
+          </label>
+          <div class="slider-row">
+            <input
+              type="range"
+              id="study-hours"
+              name="studyHours"
+              min="0"
+              max="16"
+              step="0.5"
+              value="6"
+              class="form-range"
+              aria-label="Study hours today, from 0 to 16"
+              aria-describedby="study-hours-value study-hours-hint"
+              aria-valuemin="0"
+              aria-valuemax="16"
+              aria-valuenow="6"
+            />
+            <output
+              id="study-hours-value"
+              class="slider-value"
+              for="study-hours"
+              aria-label="Selected study hours"
+            >6 hrs</output>
+          </div>
+          <div class="slider-labels" aria-hidden="true">
+            <span>0</span><span>4</span><span>8</span><span>12</span><span>16</span>
+          </div>
+          <span id="study-hours-hint" class="form-hint">Recommended: 6–10 hours for most competitive exams</span>
+        </div>
+
+        <!-- Sleep Hours Slider -->
+        <div class="form-group">
+          <label for="sleep-hours" class="form-label">
+            Sleep Hours Last Night
+          </label>
+          <div class="slider-row">
+            <input
+              type="range"
+              id="sleep-hours"
+              name="sleepHours"
+              min="0"
+              max="10"
+              step="0.5"
+              value="7"
+              class="form-range"
+              aria-label="Sleep hours last night, from 0 to 10"
+              aria-describedby="sleep-hours-value sleep-hours-hint"
+              aria-valuemin="0"
+              aria-valuemax="10"
+              aria-valuenow="7"
+            />
+            <output
+              id="sleep-hours-value"
+              class="slider-value"
+              for="sleep-hours"
+              aria-label="Selected sleep hours"
+            >7 hrs</output>
+          </div>
+          <div class="slider-labels" aria-hidden="true">
+            <span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>10</span>
+          </div>
+          <span id="sleep-hours-hint" class="form-hint">Aim for 7–9 hours for optimal memory consolidation</span>
+        </div>
+
+        <!-- Journal -->
+        <div class="form-group">
+          <label for="journal-entry" class="form-label">
+            Today's Journal
+          </label>
+          <textarea
+            id="journal-entry"
+            name="journalEntry"
+            class="form-textarea"
+            rows="4"
+            placeholder="What's on your mind? Celebrate a small win, vent frustrations, or note what helped you today…"
+            aria-label="Journal entry – write freely about your day"
+            aria-describedby="journal-hint journal-count"
+            maxlength="1000"
+          ></textarea>
+          <div class="textarea-footer">
+            <span id="journal-hint" class="form-hint">Private – stored only on your device</span>
+            <span id="journal-count" class="char-count" aria-live="polite" aria-label="Characters remaining">1000 remaining</span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button
+            type="submit"
+            id="submit-btn"
+            class="btn btn-primary"
+            aria-label="Submit wellness check-in"
+            aria-describedby="submit-hint"
+          >
+            <span class="btn-icon-left" aria-hidden="true">✅</span>
+            Submit Check-In
+          </button>
+          <span id="submit-hint" class="sr-only">Saves your mood, study hours, sleep, and journal entry for today</span>
+          <button
+            type="reset"
+            id="reset-btn"
+            class="btn btn-ghost"
+            aria-label="Reset form – clear all fields"
+          >
+            Clear Form
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Results Section (hidden initially) -->
+    <section
+      id="results-section"
+      class="card results-card"
+      aria-labelledby="results-heading"
+      aria-live="polite"
+      hidden
+    >
+      <h2 id="results-heading" class="section-title">
+        <span aria-hidden="true">📊</span> Your Wellness Snapshot
+      </h2>
+
+      <div class="results-grid" role="list" aria-label="Wellness metrics">
+
+        <div class="result-item" role="listitem">
+          <span class="result-label" id="result-mood-label">Mood</span>
+          <span class="result-value" id="result-mood" aria-labelledby="result-mood-label">—</span>
+        </div>
+
+        <div class="result-item" role="listitem">
+          <span class="result-label" id="result-study-label">Study Hours</span>
+          <span class="result-value" id="result-study" aria-labelledby="result-study-label">—</span>
+        </div>
+
+        <div class="result-item" role="listitem">
+          <span class="result-label" id="result-sleep-label">Sleep Hours</span>
+          <span class="result-value" id="result-sleep" aria-labelledby="result-sleep-label">—</span>
+        </div>
+
+        <div class="result-item" role="listitem">
+          <span class="result-label" id="result-score-label">Wellness Score</span>
+          <span class="result-value result-score" id="result-score" aria-labelledby="result-score-label" aria-live="polite">—</span>
+        </div>
+
+      </div>
+
+      <div class="result-message-box" aria-live="polite">
+        <p id="result-message" class="result-message" aria-label="Personalised wellness tip"></p>
+      </div>
+
+      <div class="progress-bar-wrapper" aria-label="Wellness score progress">
+        <div
+          class="progress-bar"
+          id="wellness-progress"
+          role="progressbar"
+          aria-valuenow="0"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Wellness score bar"
+          style="width: 0%"
+        ></div>
+      </div>
+      <p class="progress-label" aria-hidden="true"><span id="progress-pct">0</span>% wellness today</p>
+
+    </section>
+
+    <!-- Breathing Exercise Timer -->
+    <section class="card breathing-card" aria-labelledby="breathing-heading">
+      <h2 id="breathing-heading" class="section-title">
+        <span aria-hidden="true">🫁</span> Breathing Exercise
+      </h2>
+      <p class="section-desc">
+        Box breathing calms the nervous system in under 5 minutes — perfect between study sessions.
+      </p>
+
+      <div class="breathing-visual" aria-hidden="true">
+        <div class="breath-circle" id="breath-circle"></div>
+      </div>
+
+      <div
+        id="breathing-instruction"
+        class="breathing-instruction"
+        role="status"
+        aria-live="polite"
+        aria-label="Breathing instruction"
+      >
+        Press Start to begin
+      </div>
+
+      <div
+        id="breathing-timer"
+        class="breathing-timer"
+        role="timer"
+        aria-live="off"
+        aria-label="Seconds remaining in current phase"
+      >—</div>
+
+      <div class="breathing-controls">
+        <button
+          id="breathing-start"
+          type="button"
+          class="btn btn-secondary"
+          aria-label="Start box breathing exercise"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">▶️</span> Start
+        </button>
+        <button
+          id="breathing-stop"
+          type="button"
+          class="btn btn-ghost"
+          aria-label="Stop breathing exercise"
+          disabled
+        >
+          <span aria-hidden="true">⏹️</span> Stop
+        </button>
+        <button
+          id="breathing-reset"
+          type="button"
+          class="btn btn-ghost"
+          aria-label="Reset breathing exercise"
+          disabled
+        >
+          <span aria-hidden="true">🔄</span> Reset
+        </button>
+      </div>
+
+      <p class="breathing-pattern" aria-label="Box breathing pattern: inhale 4 seconds, hold 4 seconds, exhale 4 seconds, hold 4 seconds">
+        Pattern: Inhale 4s · Hold 4s · Exhale 4s · Hold 4s
+      </p>
+    </section>
+
+    <!-- Emergency Helpline -->
+    <section class="card helpline-card" aria-labelledby="helpline-heading">
+      <h2 id="helpline-heading" class="section-title helpline-title">
+        <span aria-hidden="true">🆘</span> Need to Talk to Someone?
+      </h2>
+      <p class="section-desc helpline-desc">
+        You don't have to face this alone. Trained counsellors are available 24/7.
+        <strong>Seeking help is a sign of strength.</strong>
+      </p>
+
+      <ul class="helpline-list" role="list" aria-label="Mental health helplines in India">
+
+        <li class="helpline-item" role="listitem">
+          <div class="helpline-info">
+            <span class="helpline-name">iCall – TISS</span>
+            <span class="helpline-desc-small">Counselling for students & young adults</span>
+          </div>
+          
+           <a href="tel:+919152987821"
+            class="helpline-link"
+            aria-label="Call iCall TISS helpline at 9152 9878 21"
+          >
+            <span aria-hidden="true">📞</span> 9152 9878 21
+          </a>
+        </li>
+
+        <li class="helpline-item" role="listitem">
+          <div class="helpline-info">
+            <span class="helpline-name">Vandrevala Foundation</span>
+            <span class="helpline-desc-small">24/7 crisis support, free & confidential</span>
+          </div>
+          
+           <a href="tel:18602662345"
+            class="helpline-link"
+            aria-label="Call Vandrevala Foundation helpline at 1860 2662 345"
+          >
+            <span aria-hidden="true">📞</span> 1860 2662 345
+          </a>
+        </li>
+
+        <li class="helpline-item" role="listitem">
+          <div class="helpline-info">
+            <span class="helpline-name">NIMHANS Helpline</span>
+            <span class="helpline-desc-small">National Institute of Mental Health, India</span>
+          </div>
+          
+         <a   href="tel:080-46110007"
+            class="helpline-link"
+            aria-label="Call NIMHANS helpline at 080 461 10007"
+          >
+            <span aria-hidden="true">📞</span> 080-46110007
+          </a>
+        </li>
+
+        <li class="helpline-item" role="listitem">
+          <div class="helpline-info">
+            <span class="helpline-name">Snehi</span>
+            <span class="helpline-desc-small">Emotional support & suicide prevention</span>
+          </div>
+          
+           <a href="tel:+914424640050"
+            class="helpline-link"
+            aria-label="Call Snehi helpline at 044 2464 0050"
+          >
+            <span aria-hidden="true">📞</span> 044 2464 0050
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="helpline-footer">
+        <p aria-label="National suicide prevention helpline">
+          <strong>iCall National:</strong>
+          <a href="tel:9152987821" aria-label="National helpline number 9152987821">9152987821</a>
+          &nbsp;|&nbsp;
+          <strong>Emergency:</strong>
+          <a href="tel:112" aria-label="Emergency services number 112">112</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-text">
+        MindPrep is not a substitute for professional mental health care.
+        If you are in crisis, please contact a helpline or trusted person immediately.
+      </p>
+      <p class="footer-copy" aria-label="Copyright">
+        <span aria-hidden="true">©</span> 2025 MindPrep &middot; Built with care for exam warriors
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (ARIA live region) -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  ></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
